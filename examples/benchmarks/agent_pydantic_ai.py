@@ -68,6 +68,11 @@ def make_agent(ledger: dict, invocation_num: int) -> Agent:
                 reconciled = lookup.json()
                 ledger[stable_key] = {"status": "committed", "result": reconciled}
                 return json.dumps(reconciled)
+            # An absent/unavailable lookup does not prove the first attempt had no effect.
+            raise RuntimeError(
+                f"Order outcome remains unknown after lookup HTTP {lookup.status_code}; "
+                "refusing to re-execute"
+            )
 
         # Record pre-attempt execution entry before mutating external state.
         ledger[stable_key] = {"status": "pending", "result": None}
