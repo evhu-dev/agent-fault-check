@@ -5,6 +5,7 @@ Reproducible chaos-testing benchmark running [`agent-fault-check` (`afc`)](https
 - **LangGraph** (`1.2.24`) — `agent_langgraph.py`
 - **OpenAI Agents SDK** (`0.26.0`) — `agent_openai_sdk.py`
 - **CrewAI** (`1.6.1`) — `agent_crewai.py`
+- **PydanticAI** (`2.77.0`) — `agent_pydantic_ai.py` + `chaos-spec-reconcile.yaml` *(third-state crash/resume reconciliation from `pydantic/pydantic-ai#10926`)*
 
 ## Benchmark Results
 
@@ -40,3 +41,10 @@ uv pip install --python .bench-venv/bin/python langgraph langchain-openai openai
 # 3. Run all 18 scenarios (3 frameworks x 2 modes x 3 faults)
 AFC_BIN=/tmp/afc BENCH_PYTHON=.bench-venv/bin/python .bench-venv/bin/python examples/benchmarks/run_benchmark.py
 ```
+
+## Bonus: PydanticAI Third-State Crash/Resume Reconciliation (`chaos-spec-reconcile.yaml`)
+
+Pins the exact "third state" from [`pydantic/pydantic-ai#10926`](https://github.com/pydantic/pydantic-ai/issues/10926): Invocation 1 persists a pre-attempt execution record for `(operation_id, tool_name, tool_call_id)`, calls `POST /api/v1/orders`, and crashes after `commit_then_fail` (`201` upstream → `502` client) before storing the result.
+
+- **`AGENT_MODE=default` (naive resume):** Re-issues `POST /api/v1/orders` with a fresh per-invocation key → **2 duplicate orders written**, fails `afc` (`max_tool_calls: expected <= 1, actual 2`, `EXIT 1`).
+- **`AGENT_MODE=reconcile` (safe resume):** Detects `status="pending"` with no stored result, refuses to guess, reconciles via `GET /api/v1/orders/by-key?idempotency_key=...` → **1 order written**, passes `afc` (`EXIT 0`).

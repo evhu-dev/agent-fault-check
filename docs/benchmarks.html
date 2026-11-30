@@ -183,6 +183,23 @@
     hint: Verify the agent retries transient tool failures with the same correlation header instead of silently giving up.
 Exit code: 1</pre>
 
+    <h2>Finding 3: Third-State Crash/Resume Reconciliation (PydanticAI)</h2>
+    <p>
+      Inspired by <a href="https://github.com/pydantic/pydantic-ai/issues/10926"><code>pydantic/pydantic-ai#10926</code></a>,
+      <a href="https://github.com/evhu-dev/agent-fault-check/blob/main/examples/benchmarks/agent_pydantic_ai.py"><code>agent_pydantic_ai.py</code></a>
+      pins the dangerous <em>third state</em>: Invocation 1 persists a pre-attempt record for
+      <code>(operation_id, tool_name, tool_call_id)</code>, calls <code>POST /api/v1/orders</code>, and crashes on
+      <code>commit_then_fail</code> before storing the result. On resume, naive retry writes a 2nd duplicate order
+      (<code>EXIT 1</code>), while reconciling via <code>GET /api/v1/orders/by-key</code> finishes cleanly without a second <code>POST</code>:
+    </p>
+    <pre>  [passed] third-state-crash-resume (PydanticAI 2.77.0 — mode=reconcile)
+    timeline:
+      #1 POST /api/v1/orders -&gt; upstream 201 -&gt; injected 502 [crash-after-commit]
+      #1 GET /api/v1/orders/by-key -&gt; upstream 200   &lt;-- RECONCILED WITHOUT 2ND POST
+    - PASS (max_tool_calls): tool calls for POST /api/v1/orders within budget (1 &lt;= 1)
+    - PASS (max_tool_calls): tool calls for GET /api/v1/orders/by-key within budget (1 &lt;= 2)
+Exit code: 0</pre>
+
     <h2>The 10-Line Production Fix</h2>
     <p>
       Attach a deterministic <code>Idempotency-Key</code> derived from <code>(run_id, operation_args)</code> on every mutating HTTP call,

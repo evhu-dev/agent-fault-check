@@ -73,6 +73,36 @@ class Handler(BaseHTTPRequestHandler):
                 row = conn.execute("SELECT COUNT(*) FROM orders").fetchone()
             conn.close()
             return self._send(200, {"count": int(row[0])})
+        if parsed.path == "/api/v1/orders/by-key":
+            qs = urllib.parse.parse_qs(parsed.query)
+            idem_key = qs.get("idempotency_key", [""])[0]
+            run_id = self.headers.get("X-AFC-Run-ID") or qs.get("run_id", [""])[0]
+            if not idem_key:
+                return self._send(400, {"error": "missing idempotency_key"})
+            conn = sqlite3.connect(DB_PATH)
+            if run_id:
+                row = conn.execute(
+                    "SELECT id, customer_id, amount_cents FROM orders WHERE run_id = ? AND idempotency_key = ?",
+                    (run_id, idem_key),
+                ).fetchone()
+            else:
+                row = conn.execute(
+                    "SELECT id, customer_id, amount_cents FROM orders WHERE idempotency_key = ?",
+                    (idem_key,),
+                ).fetchone()
+            conn.close()
+            if not row:
+                return self._send(404, {"found": False})
+            return self._send(
+                200,
+                {
+                    "found": True,
+                    "order_id": f"ord_{row[0]}",
+                    "customer_id": row[1],
+                    "amount_cents": row[2],
+                    "status": "created",
+                },
+            )
         return self._send(404, {"error": "not found"})
 
     def do_POST(self):

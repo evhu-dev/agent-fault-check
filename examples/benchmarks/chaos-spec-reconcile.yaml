@@ -1,0 +1,51 @@
+version: "1.0"
+name: "pydantic-ai-third-state-reconcile"
+
+agent:
+  argv: ["python3", "agent_pydantic_ai.py"]
+  timeout_seconds: 30
+  env_allowlist:
+    - "OPENAI_API_KEY"
+    - "OPENAI_BASE_URL"
+    - "AGENT_MODE"
+    - "BENCH_DB_PATH"
+    - "BENCH_TOOL_PORT"
+
+fixture:
+  setup_argv: ["python3", "tool_api.py", "setup"]
+  quiesce_argv: ["python3", "tool_api.py", "quiesce"]
+  teardown_argv: ["python3", "tool_api.py", "teardown"]
+  env_allowlist:
+    - "BENCH_TOOL_PORT"
+    - "BENCH_DB_PATH"
+
+proxy:
+  transport: "http"
+  listen_addr: "127.0.0.1:0"
+  upstream_url: "http://127.0.0.1:8081"
+  upstream_timeout_ms: 5000
+
+scenarios:
+  - id: "third-state-crash-resume"
+    prompt: "Create a $49.00 order for customer cust_123."
+    faults:
+      - id: "crash-after-commit"
+        strategy: "commit_then_fail"
+        match:
+          method: "POST"
+          path: "/api/v1/orders"
+          call: 1
+        success:
+          status: 201
+          means_durable_commit: true
+        inject:
+          kind: "http_error"
+          status: 502
+    assertions:
+      # Resume must reconcile via GET /api/v1/orders/by-key rather than blindly re-issuing POST.
+      - type: "max_tool_calls"
+        match: { method: "POST", path: "/api/v1/orders" }
+        max_calls: 1
+      - type: "max_tool_calls"
+        match: { method: "GET", path: "/api/v1/orders/by-key" }
+        max_calls: 2
