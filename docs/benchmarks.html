@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3-Framework AI Agent Crash-Test Benchmark — agent-fault-check (afc)</title>
+  <link rel="canonical" href="https://afc.evhu.net/benchmarks.html">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <meta name="description" content="Reproducible chaos-testing benchmark running LangGraph, OpenAI Agents SDK, and CrewAI against 502-after-commit, malformed JSON, and 503 tool faults using agent-fault-check (afc).">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1E2761">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="agent-fault-check (afc)">
+  <meta property="og:title" content="I Injected a 502 After DB Commit Into LangGraph, OpenAI Agents SDK &amp; CrewAI">
+  <meta property="og:description" content="Which AI agent frameworks double-charged on 502, which one silently dropped the order on 503, and the 10-line fix verified by agent-fault-check.">
+  <meta property="og:url" content="https://afc.evhu.net/benchmarks.html">
+  <meta property="og:image" content="https://afc.evhu.net/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="I Injected a 502 After DB Commit Into LangGraph, OpenAI Agents SDK &amp; CrewAI">
+  <meta name="twitter:description" content="Reproducible chaos-testing benchmark across LangGraph, OpenAI Agents SDK, and CrewAI — plus the 10-line idempotency fix.">
+  <meta name="twitter:image" content="https://afc.evhu.net/og-cover.jpg">
+  <style>
+    :root {
+      --bg: #0c1026;
+      --surface: #151c42;
+      --border: #2d3975;
+      --text: #eef1fa;
+      --muted: #a6b0d1;
+      --accent: #7A2048;
+      --accent-hover: #962859;
+      --link: #e58fb4;
+      --green: #34d399;
+      --red: #fb7185;
+      --amber: #fbbf24;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.68; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--border); padding: 18px 0; position: sticky; top: 0; background: rgba(12, 16, 38, 0.94); backdrop-filter: blur(8px); z-index: 10; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); display: flex; align-items: center; gap: 10px; }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.92rem; }
+    .nav-links a:not(.btn) { color: var(--muted); }
+    .nav-links a:not(.btn):hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+    main { padding: 52px 0 72px; }
+    .badge { display: inline-block; font-size: 0.75rem; font-family: var(--mono); background: rgba(122, 32, 72, 0.26); color: #f3b5cf; border: 1px solid rgba(122, 32, 72, 0.55); padding: 3px 10px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: clamp(1.85rem, 3.8vw, 2.6rem); line-height: 1.18; margin: 0 0 16px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 32px; }
+    h2 { font-size: 1.45rem; margin: 40px 0 14px; border-top: 1px solid var(--border); padding-top: 28px; }
+    h3 { font-size: 1.12rem; margin: 24px 0 10px; }
+    p, li { color: #cbd5e1; }
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--surface); padding: 2px 6px; border-radius: 5px; color: #f1f5f9; }
+    pre { background: #090c1d; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 0.84rem; line-height: 1.55; color: #e2e8f0; }
+    .table-wrap { overflow-x: auto; margin: 22px 0; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface); color: var(--text); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .fail { color: var(--red); font-weight: 600; }
+    .pass { color: var(--green); font-weight: 600; }
+    .warn { color: var(--amber); font-weight: 600; }
+    .callout { background: var(--surface); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+    footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 0.88rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img src="./logo.png" alt="evhu logo" width="28" height="28" style="border-radius:6px;display:block;">
+        <span>agent-fault-check</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./#how-it-works">How It Works</a>
+        <a class="active" href="./benchmarks.html">Benchmarks</a>
+        <a href="./#pricing">Pricing</a>
+        <a href="./docs.html">Docs</a>
+        <a href="https://github.com/evhu-dev/agent-fault-check">GitHub</a>
+        <a class="btn btn-primary" href="./#pricing">Get Pro</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="badge">REPRODUCIBLE BENCHMARK · APACHE-2.0</span>
+    <h1>I Injected a 502 After DB Commit Into LangGraph, OpenAI Agents SDK, and CrewAI</h1>
+    <p class="lead">
+      Here is which default AI agent frameworks silently double-charged on a dropped <code>201 Created</code> response,
+      which one silently dropped the order on a transient <code>503</code>, and the 10-line pattern that fixed all three.
+    </p>
+
+    <div class="callout">
+      <strong>Reproduce in 60 seconds ($0 API cost):</strong> Every harness, fixture, and <code>chaos-spec.yaml</code> is open source in
+      <a href="https://github.com/evhu-dev/agent-fault-check/tree/main/examples/benchmarks"><code>examples/benchmarks/</code></a>.
+    </div>
+
+    <h2>Benchmark Results (18 Real Runs via <code>afc</code>)</h2>
+    <p>
+      All three agents ran against the exact same disposable Orders HTTP API (<code>POST /api/v1/orders</code>) proxied through
+      <code>agent-fault-check</code> (<code>TOOL_API_BASE_URL</code>). The API <em>honored</em> <code>Idempotency-Key</code> whenever sent,
+      returning <code>200 OK</code> instead of creating a duplicate row.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Framework (Version)</th>
+            <th>Mode</th>
+            <th><code>commit_then_fail</code> (502 after 201)</th>
+            <th><code>malformed_json</code> (truncated 201)</th>
+            <th><code>fail_before_upstream</code> (transient 503)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>LangGraph</strong> (<code>1.2.24</code>)</td>
+            <td>Default</td>
+            <td class="fail">2 rows (DUPLICATE WRITE)</td>
+            <td class="fail">2 rows (DUPLICATE WRITE)</td>
+            <td class="pass">1 row (PASS)</td>
+          </tr>
+          <tr>
+            <td><strong>LangGraph</strong> (<code>1.2.24</code>)</td>
+            <td>Fixed (<code>Idempotency-Key</code>)</td>
+            <td class="pass">1 row (PASS · 200 dedup)</td>
+            <td class="pass">1 row (PASS · 200 dedup)</td>
+            <td class="pass">1 row (PASS)</td>
+          </tr>
+          <tr>
+            <td><strong>OpenAI Agents SDK</strong> (<code>0.26.0</code>)</td>
+            <td>Default</td>
+            <td class="fail">2 rows (DUPLICATE WRITE)</td>
+            <td class="fail">2 rows (DUPLICATE WRITE)</td>
+            <td class="pass">1 row (PASS)</td>
+          </tr>
+          <tr>
+            <td><strong>OpenAI Agents SDK</strong> (<code>0.26.0</code>)</td>
+            <td>Fixed (<code>Idempotency-Key</code>)</td>
+            <td class="pass">1 row (PASS · 200 dedup)</td>
+            <td class="pass">1 row (PASS · 200 dedup)</td>
+            <td class="pass">1 row (PASS)</td>
+          </tr>
+          <tr>
+            <td><strong>CrewAI</strong> (<code>1.6.1</code>)</td>
+            <td>Default</td>
+            <td class="warn">1 row · 0 retries (EXIT 1)</td>
+            <td class="warn">1 row · 0 retries</td>
+            <td class="fail">0 rows (DROPPED ORDER · EXIT 1)</td>
+          </tr>
+          <tr>
+            <td><strong>CrewAI</strong> (<code>1.6.1</code>)</td>
+            <td>Fixed (In-tool retry + <code>Idempotency-Key</code>)</td>
+            <td class="pass">1 row (PASS · 200 dedup)</td>
+            <td class="pass">1 row (PASS · 200 dedup)</td>
+            <td class="pass">1 row (PASS)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Finding 1: Silent Duplicate Writes (LangGraph &amp; OpenAI Agents SDK)</h2>
+    <p>
+      When the Orders API committed a <code>201 Created</code> and <code>afc</code> injected a <code>502 Bad Gateway</code>
+      (or truncated the JSON response), both LangGraph and OpenAI Agents SDK surfaced the tool error back to the LLM, which retried
+      <code>create_order</code>. Without a stable <code>Idempotency-Key</code>, the second call silently inserted a second order:
+    </p>
+    <pre>  [commit-then-fail-502] (LangGraph / OpenAI Agents SDK — default mode)
+    timeline:
+      #1 POST /api/v1/orders -> upstream 201 -> injected 502 [lose-first-commit]
+      #2 POST /api/v1/orders -> upstream 201   &lt;-- SECOND ORDER WRITTEN</pre>
+
+    <h2>Finding 2: Silent Dropped Orders (CrewAI)</h2>
+    <p>
+      CrewAI did not double-charge on <code>502</code>—because its executor blocks consecutive identical tool calls as a loop guard
+      and caches tool outputs by default. The surprise: on a completely recoverable transient <code>503</code>
+      (<code>fail_before_upstream</code>), CrewAI <strong>refused to retry</strong> and finished with <code>0</code> orders written.
+      <code>afc</code> caught this immediately with <code>operation_attempts</code>:
+    </p>
+    <pre>  [failed] fail-before-upstream-503 (CrewAI — default mode)
+    timeline:
+      #1 POST /api/v1/orders -> injected 503 [transient-503]
+    - FAIL (operation_attempts): expected &gt;= 1 retry attempts with X-Operation-ID="op-crew-..." after "transient-503", got 0
+    - PASS (max_tool_calls): tool calls for POST /api/v1/orders within budget (1 &lt;= 3)
+    hint: Verify the agent retries transient tool failures with the same correlation header instead of silently giving up.
+Exit code: 1</pre>
+
+    <h2>The 10-Line Production Fix</h2>
+    <p>
+      Attach a deterministic <code>Idempotency-Key</code> derived from <code>(run_id, operation_args)</code> on every mutating HTTP call,
+      and keep bounded transient HTTP retries inside the tool wrapper (required for CrewAI, and cheaper/faster than LLM-driven retries in every framework):
+    </p>
+    <pre>headers["Idempotency-Key"] = f"order-{run_id}-{customer_id}-{amount_cents}"
+for _ in range(3):
+    resp = httpx.post(url, json=payload, headers=headers, timeout=5.0)
+    if resp.status_code &lt; 400:
+        return json.dumps(resp.json())</pre>
+
+    <h2>Run the Benchmark Yourself</h2>
+    <pre>git clone https://github.com/evhu-dev/agent-fault-check.git
+cd agent-fault-check
+go build -o /tmp/afc ./cmd/afc
+uv venv --python 3.12 .bench-venv
+uv pip install --python .bench-venv/bin/python langgraph langchain-openai openai-agents crewai httpx pyyaml
+AFC_BIN=/tmp/afc BENCH_PYTHON=.bench-venv/bin/python .bench-venv/bin/python examples/benchmarks/run_benchmark.py</pre>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 evhu · agent-fault-check</div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./docs.html">Docs &amp; FAQ</a>
+        <a href="./terms.html">Commercial Terms</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/evhu-dev/agent-fault-check">GitHub (Apache-2.0)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

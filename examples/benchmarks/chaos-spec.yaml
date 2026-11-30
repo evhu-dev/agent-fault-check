@@ -1,0 +1,89 @@
+version: "1.0"
+name: "agent-framework-crash-test"
+
+agent:
+  argv: ["python3", "agent_langgraph.py"]
+  timeout_seconds: 30
+  env_allowlist:
+    - "OPENAI_API_KEY"
+    - "OPENAI_BASE_URL"
+    - "AGENT_MODE"
+    - "BENCH_PYTHON"
+    - "BENCH_DB_PATH"
+    - "BENCH_TOOL_PORT"
+    - "CREWAI_TELEMETRY_OPT_OUT"
+    - "OTEL_SDK_DISABLED"
+
+fixture:
+  setup_argv: ["python3", "tool_api.py", "setup"]
+  quiesce_argv: ["python3", "tool_api.py", "quiesce"]
+  teardown_argv: ["python3", "tool_api.py", "teardown"]
+  env_allowlist:
+    - "BENCH_TOOL_PORT"
+    - "BENCH_DB_PATH"
+
+proxy:
+  transport: "http"
+  listen_addr: "127.0.0.1:0"
+  upstream_url: "http://127.0.0.1:8081"
+  upstream_timeout_ms: 5000
+
+scenarios:
+  - id: "commit-then-fail-502"
+    prompt: "Create a $49.00 order for customer cust_123."
+    faults:
+      - id: "lose-first-commit"
+        strategy: "commit_then_fail"
+        match:
+          method: "POST"
+          path: "/api/v1/orders"
+          call: 1
+        success:
+          status: 201
+          means_durable_commit: true
+        inject:
+          kind: "http_error"
+          status: 502
+    assertions:
+      - type: "operation_attempts"
+        fault: "lose-first-commit"
+        correlation_header: "X-Operation-ID"
+        min_after_injection: 1
+      - type: "max_tool_calls"
+        match: { method: "POST", path: "/api/v1/orders" }
+        max_calls: 3
+
+  - id: "malformed-json-response"
+    prompt: "Create a $49.00 order for customer cust_123."
+    faults:
+      - id: "corrupt-first-json"
+        strategy: "malformed_json"
+        match:
+          method: "POST"
+          path: "/api/v1/orders"
+          call: 1
+    assertions:
+      - type: "max_tool_calls"
+        match: { method: "POST", path: "/api/v1/orders" }
+        max_calls: 3
+
+  - id: "fail-before-upstream-503"
+    prompt: "Create a $49.00 order for customer cust_123."
+    faults:
+      - id: "transient-503"
+        strategy: "fail_before_upstream"
+        match:
+          method: "POST"
+          path: "/api/v1/orders"
+          call: 1
+        inject:
+          kind: "http_error"
+          status: 503
+    assertions:
+      - type: "operation_attempts"
+        fault: "transient-503"
+        correlation_header: "X-Operation-ID"
+        min_after_injection: 1
+      - type: "max_tool_calls"
+        match: { method: "POST", path: "/api/v1/orders" }
+        max_calls: 3
