@@ -19,6 +19,19 @@
   <meta name="twitter:title" content="I Injected a 502 After DB Commit Into LangGraph, OpenAI Agents SDK &amp; CrewAI">
   <meta name="twitter:description" content="Reproducible chaos-testing benchmark across LangGraph, OpenAI Agents SDK, and CrewAI — plus the 10-line idempotency fix.">
   <meta name="twitter:image" content="https://afc.evhu.net/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "I Injected a 502 After DB Commit Into LangGraph, OpenAI Agents SDK, and CrewAI",
+    "url": "https://afc.evhu.net/benchmarks.html",
+    "image": "https://afc.evhu.net/og-cover.jpg",
+    "datePublished": "2026-11-29",
+    "author": { "@type": "Organization", "name": "evhu", "url": "https://afc.evhu.net/" },
+    "publisher": { "@type": "Organization", "name": "evhu", "url": "https://afc.evhu.net/" },
+    "description": "Reproducible chaos-testing benchmark running LangGraph, OpenAI Agents SDK, and CrewAI against 502-after-commit, malformed JSON, and 503 tool faults using agent-fault-check (afc)."
+  }
+  </script>
   <style>
     :root {
       --bg: #0c1026;
@@ -76,16 +89,22 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="./">
-        <img src="./logo.png" alt="evhu logo" width="28" height="28" style="border-radius:6px;display:block;">
-        <span>agent-fault-check</span>
-      </a>
+      <div class="brand">
+        <a class="brand" href="./">
+          <img src="./logo.png" alt="evhu logo" width="28" height="28" style="border-radius:6px;display:block;">
+          <span>agent-fault-check</span>
+        </a>
+        <a class="badge" data-release-link href="https://github.com/evhu-dev/agent-fault-check/releases/latest" target="_blank" rel="noopener" style="margin-bottom:0;text-decoration:none;">
+          <span data-release-tag>v0.2.3</span> ↗
+        </a>
+      </div>
       <nav class="nav-links">
         <a href="./#how-it-works">How It Works</a>
         <a class="active" href="./benchmarks.html">Benchmarks</a>
         <a href="./#pricing">Pricing</a>
         <a href="./docs.html">Docs</a>
         <a href="https://github.com/evhu-dev/agent-fault-check">GitHub</a>
+        <a href="mailto:support@evhu.net">Support</a>
         <a class="btn btn-primary" href="./#pricing">Get Pro</a>
       </nav>
     </div>

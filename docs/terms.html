@@ -3,24 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commercial Terms &amp; Refund Policy — agent-fault-check (afc)</title>
   <link rel="canonical" href="https://afc.evhu.net/terms.html">
   <link rel="icon" type="image/png" href="./favicon.png">
-  <title>Commercial Terms &amp; Refund Policy — agent-fault-check</title>
   <meta name="description" content="Commercial Terms, Apache-2.0 open-source license scope, Pro and Team subscription terms, and refund policy for agent-fault-check (afc).">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1E2761">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="agent-fault-check (afc)">
+  <meta property="og:title" content="Commercial Terms &amp; Refund Policy — agent-fault-check (afc)">
+  <meta property="og:description" content="Apache-2.0 OSS core, Pro and Team commercial licensing, Polar.sh billing, and 14-day refund policy.">
+  <meta property="og:url" content="https://afc.evhu.net/terms.html">
+  <meta property="og:image" content="https://afc.evhu.net/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Commercial Terms &amp; Refund Policy — agent-fault-check (afc)">
+  <meta name="twitter:description" content="Apache-2.0 OSS core, Pro and Team commercial licensing, Polar.sh billing, and 14-day refund policy.">
+  <meta name="twitter:image" content="https://afc.evhu.net/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Commercial Terms & Refund Policy — agent-fault-check (afc)",
+    "url": "https://afc.evhu.net/terms.html",
+    "description": "Commercial Terms, Apache-2.0 open-source license scope, Pro and Team subscription terms, and refund policy for agent-fault-check (afc).",
+    "publisher": { "@type": "Organization", "name": "evhu", "url": "https://afc.evhu.net/" }
+  }
+  </script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0c1026; color: #eef1fa; line-height: 1.65; margin: 0; }
-    .container { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
-    a { color: #e58fb4; }
+    :root {
+      --bg: #0c1026;
+      --surface: #151c42;
+      --border: #2d3975;
+      --text: #eef1fa;
+      --muted: #a6b0d1;
+      --accent: #7A2048;
+      --accent-hover: #962859;
+      --link: #e58fb4;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .content-wrap { max-width: 780px; margin: 0 auto; padding: 48px 24px 72px; }
+    header { border-bottom: 1px solid var(--border); padding: 18px 0; position: sticky; top: 0; background: rgba(12, 16, 38, 0.94); backdrop-filter: blur(8px); z-index: 10; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); display: flex; align-items: center; gap: 10px; }
+    .badge { font-size: 0.72rem; font-family: var(--mono); background: rgba(122, 32, 72, 0.24); color: #f3b5cf; border: 1px solid rgba(122, 32, 72, 0.55); padding: 2px 8px; border-radius: 999px; }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.92rem; }
+    .nav-links a:not(.btn) { color: var(--muted); }
+    .nav-links a:not(.btn):hover { color: var(--text); text-decoration: none; }
+    .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
     h1, h2 { color: #fff; }
     h2 { margin-top: 32px; font-size: 1.25rem; }
     p, li { color: #b4bdd9; }
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--surface); padding: 2px 6px; border-radius: 5px; color: #f1f5f9; }
+    footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 0.88rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <p><a href="./">&larr; Back to agent-fault-check</a> · <a href="./docs.html">Docs &amp; FAQ</a></p>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <a class="brand" href="./">
+          <img src="./logo.png" alt="evhu logo" width="28" height="28" style="border-radius:6px;display:block;">
+          <span>agent-fault-check</span>
+        </a>
+        <a class="badge" data-release-link href="https://github.com/evhu-dev/agent-fault-check/releases/latest" target="_blank" rel="noopener" style="text-decoration:none;">
+          <span data-release-tag>v0.2.3</span> ↗
+        </a>
+      </div>
+      <nav class="nav-links">
+        <a href="./#how-it-works">How It Works</a>
+        <a href="./benchmarks.html">Benchmarks</a>
+        <a href="./#pricing">Pricing</a>
+        <a href="./docs.html">Docs</a>
+        <a href="https://github.com/evhu-dev/agent-fault-check">GitHub</a>
+        <a href="mailto:support@evhu.net">Support</a>
+        <a class="btn btn-primary" href="./#pricing">Get Pro</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content-wrap">
     <h1>Commercial Terms &amp; Refund Policy</h1>
     <p><strong>Effective Date:</strong> November 2026 · <strong>Vendor:</strong> evhu (<a href="mailto:support@evhu.net">support@evhu.net</a>)</p>
 
@@ -38,6 +110,19 @@
 
     <h2>5. Support</h2>
     <p>For billing, licensing, or technical support, email <a href="mailto:support@evhu.net">support@evhu.net</a> or open an issue on <a href="https://github.com/evhu-dev/agent-fault-check/issues">GitHub</a>.</p>
-  </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 evhu · agent-fault-check</div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./benchmarks.html">Benchmarks</a>
+        <a href="./docs.html">Docs &amp; FAQ</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/evhu-dev/agent-fault-check">GitHub</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
