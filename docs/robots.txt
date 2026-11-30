@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://afc.evhu.net/sitemap.xml

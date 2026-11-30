@@ -4,9 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>agent-fault-check (afc) — Deterministic Chaos Testing for AI Agents</title>
+  <link rel="canonical" href="https://afc.evhu.net/">
   <link rel="icon" type="image/png" href="./favicon.png">
-  <meta property="og:image" content="https://afc.evhu.net/logo.png">
-  <meta name="description" content="Chaos-test AI agents for duplicate writes, broken rollbacks, and tool-call loops in CI before merging. CLI and GitHub Action by evhu.">
+  <meta name="description" content="Chaos-test AI agents for duplicate writes, broken rollbacks, and tool-call loops in CI before merging. Open-source Go CLI and GitHub Action by evhu.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1E2761">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="agent-fault-check (afc)">
+  <meta property="og:title" content="agent-fault-check (afc) — Deterministic Chaos Testing for AI Agents">
+  <meta property="og:description" content="Catch duplicate writes, 502s after 201 commits, broken rollbacks, and retry loops in CI before merging. Zero telemetry, any agent framework.">
+  <meta property="og:url" content="https://afc.evhu.net/">
+  <meta property="og:image" content="https://afc.evhu.net/og-cover.jpg">
+  <meta property="og:image:alt" content="Chaos Testing for AI Agents — agent-fault-check (afc) fault proxy and CI merge gate">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="agent-fault-check (afc) — Deterministic Chaos Testing for AI Agents">
+  <meta name="twitter:description" content="Catch duplicate writes, 502s after 201 commits, broken rollbacks, and retry loops in CI before merging. Zero telemetry, any agent framework.">
+  <meta name="twitter:image" content="https://afc.evhu.net/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "agent-fault-check (afc)",
+    "alternateName": "afc",
+    "description": "Deterministic chaos-testing CLI and GitHub Action for AI agents calling HTTP tool APIs. Injects commit_then_fail, fail_before_upstream, and malformed_json faults and verifies real PostgreSQL, Redis, and HTTP state.",
+    "url": "https://afc.evhu.net/",
+    "downloadUrl": "https://github.com/evhu-dev/agent-fault-check/releases/latest",
+    "codeRepository": "https://github.com/evhu-dev/agent-fault-check",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS, Linux, Windows",
+    "license": "https://opensource.org/licenses/Apache-2.0",
+    "image": "https://afc.evhu.net/og-cover.jpg",
+    "author": {
+      "@type": "Organization",
+      "name": "evhu",
+      "url": "https://afc.evhu.net/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Open Source (Apache-2.0)",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro (7-day free trial)",
+        "price": "29",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Team (7-day free trial)",
+        "price": "99",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #0c1026;
@@ -280,7 +334,7 @@
         <a class="btn btn-outline" href="https://github.com/evhu-dev/agent-fault-check">Start Free on GitHub</a>
       </div>
       <figure class="demo-showcase">
-        <img src="./afc-demo.gif" alt="End-to-end demo of agent-fault-check: injecting commit_then_fail, catching a duplicate write in PostgreSQL, verifying the idempotency fix with SARIF output, and gating PRs in GitHub Actions" width="1000" height="562">
+        <img src="./afc-demo.gif" alt="End-to-end demo of agent-fault-check: injecting commit_then_fail, catching a duplicate write in PostgreSQL, verifying the idempotency fix with SARIF output, and gating PRs in GitHub Actions" width="1000" height="562" decoding="async">
       </figure>
     </section>
 
