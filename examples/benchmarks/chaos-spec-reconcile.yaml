@@ -48,4 +48,5 @@ scenarios:
         max_calls: 1
       - type: "max_tool_calls"
         match: { method: "GET", path: "/api/v1/orders/by-key" }
+        min_calls: 1
         max_calls: 2

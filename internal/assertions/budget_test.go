@@ -118,3 +118,35 @@ func TestTruncatedTraceFailsAssertions(t *testing.T) {
 		t.Fatalf("expected truncated trace to fail assertion")
 	}
 }
+
+func TestMaxToolCallsMinCallsBounds(t *testing.T) {
+	tr := proxy.NewTraceLog("run-1", "sc-1", 100)
+	tr.Record(proxy.TraceEvent{Method: "GET", Path: "/orders/by-key", CallIndex: 1, Event: proxy.EventAdmitted})
+
+	min1, min2, max2 := 1, 2, 2
+	sc := &config.Scenario{
+		ID: "sc-1",
+		Assertions: []config.Assertion{
+			{Type: "max_tool_calls", Match: &config.CallMatch{Method: "GET", Path: "/orders/by-key"}, MinCalls: &min1, MaxCalls: &max2},
+			{Type: "max_tool_calls", Match: &config.CallMatch{Method: "GET", Path: "/orders/by-key"}, MinCalls: &min2, MaxCalls: &max2},
+			{Type: "max_tool_calls", Match: &config.CallMatch{Method: "GET", Path: "/never-called"}, MinCalls: &min1, MaxCalls: &max2},
+		},
+	}
+
+	results := EvaluateAll(context.Background(), EvalContext{
+		RunID:    "run-1",
+		Spec:     &config.Spec{},
+		Scenario: sc,
+		Engine:   faults.NewEngine(nil),
+		Trace:    tr,
+	})
+	if !results[0].Passed {
+		t.Fatalf("expected 1 <= 1 <= 2 to pass, got: %s", results[0].Message)
+	}
+	if results[1].Passed {
+		t.Fatalf("expected actual=1 with min_calls=2 to fail")
+	}
+	if results[2].Passed {
+		t.Fatalf("expected actual=0 with min_calls=1 to fail")
+	}
+}

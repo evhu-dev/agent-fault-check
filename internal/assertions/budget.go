@@ -75,12 +75,28 @@ func evalMaxToolCalls(events []proxy.TraceEvent, a config.Assertion) Result {
 		}
 	}
 	maxCalls := *a.MaxCalls
+	if a.MinCalls != nil && count < *a.MinCalls {
+		return Result{
+			Type:    a.Type,
+			Target:  target,
+			Passed:  false,
+			Message: fmt.Sprintf("max_tool_calls underflow for %s: expected >= %d, actual %d", target, *a.MinCalls, count),
+		}
+	}
 	if count > maxCalls {
 		return Result{
 			Type:    a.Type,
 			Target:  target,
 			Passed:  false,
 			Message: fmt.Sprintf("max_tool_calls exceeded for %s: expected <= %d, actual %d", target, maxCalls, count),
+		}
+	}
+	if a.MinCalls != nil {
+		return Result{
+			Type:    a.Type,
+			Target:  target,
+			Passed:  true,
+			Message: fmt.Sprintf("tool calls for %s within bounds (%d <= %d <= %d)", target, *a.MinCalls, count, maxCalls),
 		}
 	}
 	return Result{

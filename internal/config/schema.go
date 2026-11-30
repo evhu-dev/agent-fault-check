@@ -100,6 +100,7 @@ type Assertion struct {
 	Args              []any      `yaml:"args"`
 	Expected          *int       `yaml:"expected"`
 	Match             *CallMatch `yaml:"match"`
+	MinCalls          *int       `yaml:"min_calls"`
 	MaxCalls          *int       `yaml:"max_calls"`
 	Pattern           string     `yaml:"pattern"`
 	Key               string     `yaml:"key"`

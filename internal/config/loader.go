@@ -483,8 +483,8 @@ func validateFault(f *FaultRule) error {
 func validateAssertion(a *Assertion, faultIDs map[string]bool, stores map[string]StoreEntry) error {
 	switch a.Type {
 	case "operation_attempts":
-		if a.Store != "" || a.Query != "" || len(a.Args) > 0 || a.Expected != nil || a.Match != nil || a.MaxCalls != nil || a.Pattern != "" || a.Key != "" || a.Path != "" {
-			return errors.New("operation_attempts does not accept store/query/args/expected/match/max_calls/pattern/key/path")
+		if a.Store != "" || a.Query != "" || len(a.Args) > 0 || a.Expected != nil || a.Match != nil || a.MinCalls != nil || a.MaxCalls != nil || a.Pattern != "" || a.Key != "" || a.Path != "" {
+			return errors.New("operation_attempts does not accept store/query/args/expected/match/min_calls/max_calls/pattern/key/path")
 		}
 		if !faultIDs[a.Fault] {
 			return fmt.Errorf("unknown fault %q", a.Fault)
@@ -496,8 +496,8 @@ func validateAssertion(a *Assertion, faultIDs map[string]bool, stores map[string
 			return errors.New("min_after_injection must be >= 1")
 		}
 	case "sql_row_count":
-		if a.Fault != "" || a.CorrelationHeader != "" || a.MinAfterInjection != 0 || a.Match != nil || a.MaxCalls != nil || a.Pattern != "" || a.Key != "" || a.Path != "" {
-			return errors.New("sql_row_count does not accept fault/correlation_header/min_after_injection/match/max_calls/pattern/key/path")
+		if a.Fault != "" || a.CorrelationHeader != "" || a.MinAfterInjection != 0 || a.Match != nil || a.MinCalls != nil || a.MaxCalls != nil || a.Pattern != "" || a.Key != "" || a.Path != "" {
+			return errors.New("sql_row_count does not accept fault/correlation_header/min_after_injection/match/min_calls/max_calls/pattern/key/path")
 		}
 		st, ok := stores[a.Store]
 		if !ok || st.Type != "postgres" {
@@ -527,9 +527,17 @@ func validateAssertion(a *Assertion, faultIDs map[string]bool, stores map[string
 		if a.MaxCalls == nil || *a.MaxCalls < 0 {
 			return errors.New("max_calls must be a non-negative integer")
 		}
+		if a.MinCalls != nil {
+			if *a.MinCalls < 0 {
+				return errors.New("min_calls must be a non-negative integer")
+			}
+			if *a.MinCalls > *a.MaxCalls {
+				return errors.New("min_calls must be <= max_calls")
+			}
+		}
 	case "redis_key_count":
-		if a.Fault != "" || a.CorrelationHeader != "" || a.MinAfterInjection != 0 || a.Query != "" || len(a.Args) > 0 || a.Match != nil || a.MaxCalls != nil || a.Key != "" || a.Path != "" {
-			return errors.New("redis_key_count does not accept fault/correlation_header/min_after_injection/query/args/match/max_calls/key/path")
+		if a.Fault != "" || a.CorrelationHeader != "" || a.MinAfterInjection != 0 || a.Query != "" || len(a.Args) > 0 || a.Match != nil || a.MinCalls != nil || a.MaxCalls != nil || a.Key != "" || a.Path != "" {
+			return errors.New("redis_key_count does not accept fault/correlation_header/min_after_injection/query/args/match/min_calls/max_calls/key/path")
 		}
 		st, ok := stores[a.Store]
 		if !ok || st.Type != "redis" {
@@ -542,8 +550,8 @@ func validateAssertion(a *Assertion, faultIDs map[string]bool, stores map[string
 			return errors.New("expected must be a non-negative integer")
 		}
 	case "redis_key_absent":
-		if a.Fault != "" || a.CorrelationHeader != "" || a.MinAfterInjection != 0 || a.Query != "" || len(a.Args) > 0 || a.Expected != nil || a.Match != nil || a.MaxCalls != nil || a.Pattern != "" || a.Path != "" {
-			return errors.New("redis_key_absent does not accept fault/correlation_header/min_after_injection/query/args/expected/match/max_calls/pattern/path")
+		if a.Fault != "" || a.CorrelationHeader != "" || a.MinAfterInjection != 0 || a.Query != "" || len(a.Args) > 0 || a.Expected != nil || a.Match != nil || a.MinCalls != nil || a.MaxCalls != nil || a.Pattern != "" || a.Path != "" {
+			return errors.New("redis_key_absent does not accept fault/correlation_header/min_after_injection/query/args/expected/match/min_calls/max_calls/pattern/path")
 		}
 		st, ok := stores[a.Store]
 		if !ok || st.Type != "redis" {
@@ -553,8 +561,8 @@ func validateAssertion(a *Assertion, faultIDs map[string]bool, stores map[string
 			return errors.New("key is required")
 		}
 	case "http_state_count":
-		if a.Fault != "" || a.CorrelationHeader != "" || a.MinAfterInjection != 0 || a.Query != "" || len(a.Args) > 0 || a.Match != nil || a.MaxCalls != nil || a.Pattern != "" || a.Key != "" {
-			return errors.New("http_state_count does not accept fault/correlation_header/min_after_injection/query/args/match/max_calls/pattern/key")
+		if a.Fault != "" || a.CorrelationHeader != "" || a.MinAfterInjection != 0 || a.Query != "" || len(a.Args) > 0 || a.Match != nil || a.MinCalls != nil || a.MaxCalls != nil || a.Pattern != "" || a.Key != "" {
+			return errors.New("http_state_count does not accept fault/correlation_header/min_after_injection/query/args/match/min_calls/max_calls/pattern/key")
 		}
 		st, ok := stores[a.Store]
 		if !ok || st.Type != "http" {

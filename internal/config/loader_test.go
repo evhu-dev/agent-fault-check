@@ -186,6 +186,16 @@ func TestParseRejections(t *testing.T) {
 			yaml: strings.Replace(validSpecYAML, `runtime: "run_id"`, `runtime: "bad_var"`, 1),
 			want: "unsupported runtime placeholder",
 		},
+		{
+			name: "negative min_calls on max_tool_calls",
+			yaml: strings.Replace(validSpecYAML, "max_calls: 3", "min_calls: -1\n        max_calls: 3", 1),
+			want: "min_calls must be a non-negative integer",
+		},
+		{
+			name: "min_calls greater than max_calls",
+			yaml: strings.Replace(validSpecYAML, "max_calls: 3", "min_calls: 4\n        max_calls: 3", 1),
+			want: "min_calls must be <= max_calls",
+		},
 	}
 
 	for _, tc := range cases {
@@ -198,5 +208,17 @@ func TestParseRejections(t *testing.T) {
 				t.Fatalf("expected error containing %q, got: %v", tc.want, err)
 			}
 		})
+	}
+}
+
+func TestParseMaxToolCallsWithMinCalls(t *testing.T) {
+	specYAML := strings.Replace(validSpecYAML, "max_calls: 3", "min_calls: 1\n        max_calls: 3", 1)
+	spec, err := Parse([]byte(specYAML))
+	if err != nil {
+		t.Fatalf("unexpected parse error: %v", err)
+	}
+	last := spec.Scenarios[0].Assertions[len(spec.Scenarios[0].Assertions)-1]
+	if last.MinCalls == nil || *last.MinCalls != 1 {
+		t.Fatalf("expected min_calls=1, got %v", last.MinCalls)
 	}
 }
