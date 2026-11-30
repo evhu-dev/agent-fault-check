@@ -32,36 +32,9 @@
     "description": "Reproducible chaos-testing benchmark running LangGraph, OpenAI Agents SDK, and CrewAI against 502-after-commit, malformed JSON, and 503 tool faults using agent-fault-check (afc)."
   }
   </script>
+    <link rel="stylesheet" href="./site.css">
+  <script defer src="./site.js"></script>
   <style>
-    :root {
-      --bg: #0c1026;
-      --surface: #151c42;
-      --border: #2d3975;
-      --text: #eef1fa;
-      --muted: #a6b0d1;
-      --accent: #7A2048;
-      --accent-hover: #962859;
-      --link: #e58fb4;
-      --green: #34d399;
-      --red: #fb7185;
-      --amber: #fbbf24;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.68; }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
-    header { border-bottom: 1px solid var(--border); padding: 18px 0; position: sticky; top: 0; background: rgba(12, 16, 38, 0.94); backdrop-filter: blur(8px); z-index: 10; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); display: flex; align-items: center; gap: 10px; }
-    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.92rem; }
-    .nav-links a:not(.btn) { color: var(--muted); }
-    .nav-links a:not(.btn):hover, .nav-links a.active { color: var(--text); text-decoration: none; }
-    .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
     main { padding: 52px 0 72px; }
     .badge { display: inline-block; font-size: 0.75rem; font-family: var(--mono); background: rgba(122, 32, 72, 0.26); color: #f3b5cf; border: 1px solid rgba(122, 32, 72, 0.55); padding: 3px 10px; border-radius: 999px; margin-bottom: 14px; }
     h1 { font-size: clamp(1.85rem, 3.8vw, 2.6rem); line-height: 1.18; margin: 0 0 16px; letter-spacing: -0.02em; }
@@ -80,11 +53,7 @@
     .pass { color: var(--green); font-weight: 600; }
     .warn { color: var(--amber); font-weight: 600; }
     .callout { background: var(--surface); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
-    footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 0.88rem; }
-    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .footer-links a { color: var(--muted); }
-  </style>
+    .footer-links  </style>
 </head>
 <body>
   <header>
@@ -94,7 +63,7 @@
           <img src="./logo.png" alt="evhu logo" width="28" height="28" style="border-radius:6px;display:block;">
           <span>agent-fault-check</span>
         </a>
-        <a class="badge" data-release-link href="https://github.com/evhu-dev/agent-fault-check/releases/latest" target="_blank" rel="noopener" style="margin-bottom:0;text-decoration:none;">
+        <a class="release-badge" data-release-link href="https://github.com/evhu-dev/agent-fault-check/releases/latest" target="_blank" rel="noopener">
           <span data-release-tag>v0.2.3</span> ↗
         </a>
       </div>
@@ -239,10 +208,12 @@ AFC_BIN=/tmp/afc BENCH_PYTHON=.bench-venv/bin/python .bench-venv/bin/python exam
       <div>© 2026 evhu · agent-fault-check</div>
       <div class="footer-links">
         <a href="./">Home</a>
+        <a href="./benchmarks.html">Benchmarks</a>
         <a href="./docs.html">Docs &amp; FAQ</a>
         <a href="./terms.html">Commercial Terms</a>
         <a href="./privacy.html">Privacy Policy</a>
-        <a href="https://github.com/evhu-dev/agent-fault-check">GitHub (Apache-2.0)</a>
+        <a href="https://github.com/evhu-dev/agent-fault-check">GitHub</a>
+        <a href="mailto:support@evhu.net">Support</a>
       </div>
     </div>
   </footer>

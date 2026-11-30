@@ -29,91 +29,10 @@
     "publisher": { "@type": "Organization", "name": "evhu", "url": "https://afc.evhu.net/" }
   }
   </script>
+    <link rel="stylesheet" href="./site.css">
+  <script defer src="./site.js"></script>
   <style>
-    :root {
-      --bg: #0c1026;
-      --surface: #151c42;
-      --surface-2: #1E2761;
-      --border: #2d3975;
-      --text: #eef1fa;
-      --muted: #a6b0d1;
-      --primary: #1E2761;
-      --accent: #7A2048;
-      --accent-hover: #962859;
-      --link: #e58fb4;
-      --green: #34d399;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 16px 0;
-      position: sticky;
-      top: 0;
-      background: rgba(12, 16, 38, 0.94);
-      backdrop-filter: blur(8px);
-      z-index: 20;
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand:hover { text-decoration: none; }
-    .release-badge {
-      font-size: 0.72rem;
-      font-family: var(--mono);
-      background: rgba(122, 32, 72, 0.24);
-      color: #f3b5cf;
-      border: 1px solid rgba(122, 32, 72, 0.55);
-      padding: 2px 9px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .release-badge:hover {
-      background: rgba(122, 32, 72, 0.42);
-      color: #fff;
-      text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.92rem; flex-wrap: wrap; }
-    .nav-links a:not(.btn) { color: var(--muted); }
-    .nav-links a:not(.btn):hover, .nav-links a.active { color: var(--text); text-decoration: none; }
-    .nav-links a.btn-primary { color: #fff; }
-    .btn {
-      display: inline-block;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: 1px solid transparent;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
 
     .docs-layout {
       display: grid;
@@ -141,15 +60,7 @@
     }
     aside ul { list-style: none; padding: 0; margin: 0; }
     aside li { margin-bottom: 5px; }
-    aside a {
-      color: #cfd6ef;
-      display: block;
-      padding: 6px 10px;
-      border-radius: 7px;
-      transition: background 0.12s, color 0.12s;
-    }
-    aside a:hover { background: rgba(122, 32, 72, 0.22); color: #fff; text-decoration: none; }
-    aside a.current {
+    aside    aside    aside a.current {
       background: rgba(122, 32, 72, 0.34);
       border-left: 3px solid var(--accent);
       color: #fff;
@@ -232,22 +143,7 @@
     }
     .pager-btn:hover { border-color: var(--link); text-decoration: none; }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-    }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .footer-links a { color: var(--muted); }
-
+    .footer-links
     @media (max-width: 860px) {
       .docs-layout { grid-template-columns: 1fr; gap: 24px; }
       aside { position: static; }
@@ -263,7 +159,7 @@
           <span>agent-fault-check</span>
         </a>
         <a class="release-badge" data-release-link href="https://github.com/evhu-dev/agent-fault-check/releases/latest" target="_blank" rel="noopener">
-          <span data-release-tag>v0.2.0</span> ↗
+          <span data-release-tag>v0.2.3</span> ↗
         </a>
       </div>
       <nav class="nav-links">
@@ -300,12 +196,13 @@
     <div class="container footer-inner">
       <div>© 2026 evhu · agent-fault-check</div>
       <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./benchmarks.html">Benchmarks</a>
         <a href="./docs.html">Docs &amp; FAQ</a>
-        <a href="./terms.html">Commercial Terms &amp; Refunds</a>
+        <a href="./terms.html">Commercial Terms</a>
         <a href="./privacy.html">Privacy Policy</a>
-        <a href="https://github.com/evhu-dev/agent-fault-check">OSS Repo</a>
-        <a href="https://github.com/evhu-dev/agent-fault-check-releases">Pro Releases</a>
-        <a href="mailto:support@evhu.net">support@evhu.net</a>
+        <a href="https://github.com/evhu-dev/agent-fault-check">GitHub</a>
+        <a href="mailto:support@evhu.net">Support</a>
       </div>
     </div>
   </footer>

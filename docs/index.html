@@ -61,57 +61,9 @@
     ]
   }
   </script>
+    <link rel="stylesheet" href="./site.css">
+  <script defer src="./site.js"></script>
   <style>
-    :root {
-      --bg: #0c1026;
-      --surface: #151c42;
-      --surface-2: #1E2761;
-      --border: #2d3975;
-      --text: #eef1fa;
-      --muted: #a6b0d1;
-      --primary: #1E2761;
-      --accent: #7A2048;
-      --accent-hover: #962859;
-      --link: #e58fb4;
-      --green: #34d399;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 18px 0;
-      position: sticky;
-      top: 0;
-      background: rgba(12, 16, 38, 0.94);
-      backdrop-filter: blur(8px);
-      z-index: 10;
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
     .badge {
       font-size: 0.72rem;
       font-family: var(--mono);
@@ -121,23 +73,6 @@
       padding: 2px 8px;
       border-radius: 999px;
     }
-    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.92rem; }
-    .nav-links a:not(.btn) { color: var(--muted); }
-    .nav-links a:not(.btn):hover { color: var(--text); text-decoration: none; }
-    .nav-links a.btn-primary { color: #fff; }
-    .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      border: 1px solid transparent;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
-    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
-    .btn-outline:hover { border-color: var(--muted); text-decoration: none; }
 
     .hero { padding: 72px 0 48px; text-align: center; }
     .hero h1 {
@@ -281,22 +216,7 @@
     .compare-card h3 { margin: 0 0 8px; font-size: 1rem; }
     .compare-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-    }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .footer-links a { color: var(--muted); }
-  </style>
+    .footer-links  </style>
 </head>
 <body>
   <header>
@@ -306,8 +226,8 @@
           <img src="./logo.png" alt="evhu logo" width="28" height="28" style="border-radius:6px;display:block;">
           <span>agent-fault-check</span>
         </a>
-        <a class="badge" data-release-link href="https://github.com/evhu-dev/agent-fault-check/releases/latest" target="_blank" rel="noopener" style="text-decoration:none;">
-          <span data-release-tag>v0.2.0</span> ↗
+        <a class="release-badge" data-release-link href="https://github.com/evhu-dev/agent-fault-check/releases/latest" target="_blank" rel="noopener">
+          <span data-release-tag>v0.2.3</span> ↗
         </a>
       </div>
       <nav class="nav-links">
@@ -541,12 +461,13 @@
     <div class="container footer-inner">
       <div>© 2026 evhu · agent-fault-check</div>
       <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./benchmarks.html">Benchmarks</a>
         <a href="./docs.html">Docs &amp; FAQ</a>
-        <a href="./terms.html">Commercial Terms &amp; Refunds</a>
+        <a href="./terms.html">Commercial Terms</a>
         <a href="./privacy.html">Privacy Policy</a>
-        <a href="https://github.com/evhu-dev/agent-fault-check">OSS Repo</a>
-        <a href="https://github.com/evhu-dev/agent-fault-check-releases">Pro Releases</a>
-        <a href="mailto:support@evhu.net">support@evhu.net</a>
+        <a href="https://github.com/evhu-dev/agent-fault-check">GitHub</a>
+        <a href="mailto:support@evhu.net">Support</a>
       </div>
     </div>
   </footer>
