@@ -4,6 +4,15 @@
 
 ## Install OSS Core (Apache-2.0)
 
+### Homebrew (macOS & Linux — Recommended)
+
+```bash
+brew install evhu-dev/tap/afc
+afc version
+```
+
+### Direct Binary Download
+
 ```bash
 VERSION="{{VERSION}}"
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')

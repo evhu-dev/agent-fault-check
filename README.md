@@ -9,8 +9,12 @@
 
 ## Quickstart
 
-### 1. Build or Install
+### 1. Install
 ```bash
+# Homebrew (macOS & Linux)
+brew install evhu-dev/tap/afc
+
+# Or build from source (Go 1.27+)
 go build -o afc ./cmd/afc
 ```
 

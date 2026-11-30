@@ -233,6 +233,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AFC_UPGRADE_URL: ${{ secrets.AFC_UPGRADE_URL }}
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
 
   docker:
     runs-on: ubuntu-latest

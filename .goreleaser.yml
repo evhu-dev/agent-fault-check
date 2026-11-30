@@ -36,6 +36,27 @@ checksum:
   name_template: "checksums.txt"
   algorithm: sha256
 
+brews:
+  - name: afc
+    repository:
+      owner: evhu-dev
+      name: homebrew-tap
+      branch: main
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    skip_upload: "{{ if not .Env.HOMEBREW_TAP_TOKEN }}true{{ end }}"
+    directory: Formula
+    homepage: "https://afc.evhu.net"
+    description: "Deterministic chaos-testing CLI for AI agents calling HTTP tool APIs"
+    license: "Apache-2.0"
+    commit_author:
+      name: evhu-dev
+      email: 184008778+evhu-dev@users.noreply.github.com
+    commit_msg_template: "chore(brew): update afc formula to {{ .Tag }}"
+    test: |
+      assert_match version.to_s, shell_output("#{bin}/afc version")
+    install: |
+      bin.install "afc"
+
 changelog:
   sort: asc
   use: git
